@@ -24,7 +24,7 @@ If your MySQL login isn't the XAMPP default, change it in `includes/config.php`.
 
 ## Authors
 
-Ahmed Mohamed Elsayed and Mazen Rafeek
+Ahmed Mohamed and Mazen Rafeek
 
 ## License
 
