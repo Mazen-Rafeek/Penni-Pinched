@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- Reference copy of the HTML that dashboard.php (a user with pending requests) outputs, filled with sample data. Not used by the site. -->
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My sheets | Penni Pinched</title>
+  <link rel="stylesheet" type="text/css" href="../css/style.css" />
+  <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico" />
+</head>
+<body>
+
+  <!-- Header -->
+  <div id="site-header">
+    <div class="container">
+            <a href="../dashboard.php" class="logo">Penni<span>Pinched</span></a>
+      <div id="main-nav">
+        <a href="../dashboard.php">My sheets</a>
+        <span class="nav-user">sara</span>
+        <form id="logout-form" action="../logout.php" method="post">
+          <input type="hidden" name="csrf" value="" />          <input type="submit" class="link-button" value="Log out" />
+        </form>
+      </div>
+          </div>
+  </div>
+
+  <div class="container">
+
+    <h1 id="page-title">My sheets</h1>
+
+    <!-- Sheets -->
+        <p class="empty-note">You're not in any sheets yet. Create one or join with a code below.</p>
+        <div id="sheet-list">
+          </div>
+
+    <!-- Create / join -->
+    <h2 class="section-title">Create or join a sheet</h2>
+    <div id="dashboard-actions">
+      <div class="card">
+        <h3>New sheet</h3>
+        <form action="../dashboard.php" method="post">
+          <input type="hidden" name="csrf" value="" />          <input type="hidden" name="action" value="create-sheet" />
+          <div class="field">
+            <label for="sheet-name">Sheet name</label>
+            <input type="text" id="sheet-name" name="sheet-name" maxlength="50" />
+            <span class="error"></span>
+          </div>
+          <input type="submit" class="btn btn-primary" value="Create sheet" />
+        </form>
+      </div>
+      <div class="card">
+        <h3>Join with a code</h3>
+        <form action="../dashboard.php" method="post">
+          <input type="hidden" name="csrf" value="" />          <input type="hidden" name="action" value="join-sheet" />
+          <div class="field">
+            <label for="join-code">Join code</label>
+            <input type="text" id="join-code" name="join-code" maxlength="8" />
+            <span class="error"></span>
+          </div>
+          <input type="submit" class="btn btn-primary" value="Request to join" />
+        </form>
+      </div>
+    </div>
+
+    <!-- Join requests -->
+    <h2 class="section-title">Join requests</h2>
+        <div id="request-list">
+            <div class="card request">
+        <span class="request-name">Apartment 4B</span>
+        <span class="badge badge-pending">Waiting for approval</span>
+      </div>
+          </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div id="site-footer">
+    <div class="container">For a rainy day!</div>
+  </div>
+
+  <script type="text/javascript" src="../js/validation.js"></script>
+</body>
+</html>

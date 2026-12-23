@@ -1,0 +1,205 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- Reference copy of the HTML that sheet.php (Transactions tab, add form open) outputs, filled with sample data. Not used by the site. -->
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apartment 4B | Penni Pinched</title>
+  <link rel="stylesheet" type="text/css" href="../css/style.css" />
+  <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico" />
+</head>
+<body>
+
+  <!-- Header -->
+  <div id="site-header">
+    <div class="container">
+            <a href="../dashboard.php" class="logo">Penni<span>Pinched</span></a>
+      <div id="main-nav">
+        <a href="../dashboard.php">My sheets</a>
+        <span class="nav-user">ahmed</span>
+        <form id="logout-form" action="../logout.php" method="post">
+          <input type="hidden" name="csrf" value="" />          <input type="submit" class="link-button" value="Log out" />
+        </form>
+      </div>
+          </div>
+  </div>
+
+  <div class="container">
+
+    <a href="../dashboard.php" class="back-link">&larr; My sheets</a>
+    <div id="sheet-head">
+      <h1>Apartment 4B</h1>
+      <span class="badge badge-admin">Admin</span>
+    </div>
+
+    <!-- Tabs -->
+    <div id="tabs">
+            <a href="../sheet.php?sheet=1&amp;tab=overview">Overview</a>
+            <a href="../sheet.php?sheet=1&amp;tab=transactions" class="active">Transactions</a>
+            <a href="../sheet.php?sheet=1&amp;tab=categories">Categories</a>
+            <a href="../sheet.php?sheet=1&amp;tab=members">Members</a>
+          </div>
+
+
+    <div id="transactions-head">
+      <h2 class="section-title">Transactions</h2>
+      <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;add=1" class="btn btn-primary">+ Add transaction</a>
+    </div>
+
+        <!-- Entry form -->
+    <div class="card box">
+      <h3>Add transaction</h3>
+            <form action="../sheet.php?sheet=1&amp;tab=transactions" method="post">
+        <input type="hidden" name="csrf" value="" />        <input type="hidden" name="action" value="save" />
+        <input type="hidden" name="transaction-id" value="0" />
+        <div class="field-row">
+          <div class="field">
+            <label for="entry-type">Type</label>
+            <select id="entry-type" name="type">
+              <option value="expense" selected="selected">Expense</option>
+              <option value="income">Income</option>
+            </select>
+            <span class="error"></span>
+          </div>
+          <div class="field">
+            <label for="entry-amount">Amount (EGP)</label>
+            <input type="text" id="entry-amount" name="amount" value="" />
+            <span class="error"></span>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="entry-category">Category</label>
+            <select id="entry-category" name="category">
+              <option value="">Choose a category</option>
+                            <option value="5">Allowance</option>
+                            <option value="2">Groceries</option>
+                            <option value="1">Rent</option>
+                            <option value="4">Salary</option>
+                            <option value="3">Utilities</option>
+                          </select>
+            <span class="error"></span>
+          </div>
+          <div class="field">
+            <label for="entry-date">Date</label>
+            <input type="text" id="entry-date" name="date" value="2026-11-19" />
+            <span class="error"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="entry-note">Note (optional)</label>
+          <input type="text" id="entry-note" name="note" value="" maxlength="100" />
+          <span class="error"></span>
+        </div>
+        <input type="submit" class="btn btn-primary" value="Save" />
+        <a href="../sheet.php?sheet=1&amp;tab=transactions" class="btn btn-outline">Cancel</a>
+      </form>
+    </div>
+    
+    
+    <!-- Filters -->
+    <div id="transaction-filters" class="card">
+      <select id="filter-type">
+        <option value="">All types</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <select id="filter-category">
+        <option value="">All categories</option>
+                <option value="Allowance">Allowance</option>
+                <option value="Groceries">Groceries</option>
+                <option value="Rent">Rent</option>
+                <option value="Salary">Salary</option>
+                <option value="Utilities">Utilities</option>
+              </select>
+      <label for="filter-from">From</label>
+      <input type="text" id="filter-from" />
+      <label for="filter-to">To</label>
+      <input type="text" id="filter-to" />
+    </div>
+
+    <!-- Table -->
+    <div class="card">
+      <p id="transaction-count">5 transactions</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Date</th><th>Type</th><th>Category</th><th class="amount">Amount</th><th>Note</th><th>Added by</th><th></th></tr></thead>
+          <tbody id="transactions-body">
+                        <tr class="expense">
+              <td>2026-11-10</td>
+              <td>Expense</td>
+              <td>Utilities</td>
+              <td class="amount">-EGP 900.00</td>
+              <td>Electricity bill</td>
+              <td>ahmed</td>
+              <td class="actions">
+                <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;edit=5" class="btn btn-outline btn-small">Edit</a>
+                <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;history=5" class="btn btn-outline btn-small">History</a>
+              </td>
+            </tr>
+                        <tr class="expense">
+              <td>2026-11-05</td>
+              <td>Expense</td>
+              <td>Groceries</td>
+              <td class="amount">-EGP 640.00</td>
+              <td>Weekly shop</td>
+              <td>mazin</td>
+              <td class="actions">
+                <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;edit=4" class="btn btn-outline btn-small">Edit</a>
+                <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;history=4" class="btn btn-outline btn-small">History</a>
+              </td>
+            </tr>
+                        <tr class="income">
+              <td>2026-11-02</td>
+              <td>Income</td>
+              <td>Allowance</td>
+              <td class="amount">+EGP 6,000.00</td>
+              <td>Monthly allowance</td>
+              <td>ahmed</td>
+              <td class="actions">
+                <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;edit=3" class="btn btn-outline btn-small">Edit</a>
+                <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;history=3" class="btn btn-outline btn-small">History</a>
+              </td>
+            </tr>
+                        <tr class="income">
+              <td>2026-11-01</td>
+              <td>Income</td>
+              <td>Salary</td>
+              <td class="amount">+EGP 7,500.00</td>
+              <td>Part-time job</td>
+              <td>mazin</td>
+              <td class="actions">
+                <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;edit=2" class="btn btn-outline btn-small">Edit</a>
+                <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;history=2" class="btn btn-outline btn-small">History</a>
+              </td>
+            </tr>
+                        <tr class="expense">
+              <td>2026-11-01</td>
+              <td>Expense</td>
+              <td>Rent</td>
+              <td class="amount">-EGP 8,000.00</td>
+              <td>Monthly rent</td>
+              <td>ahmed</td>
+              <td class="actions">
+                <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;edit=1" class="btn btn-outline btn-small">Edit</a>
+                <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;history=1" class="btn btn-outline btn-small">History</a>
+              </td>
+            </tr>
+                                  </tbody>
+        </table>
+      </div>
+    </div>
+
+
+
+  </div>
+
+  <!-- Footer -->
+  <div id="site-footer">
+    <div class="container">For a rainy day!</div>
+  </div>
+
+  <script type="text/javascript" src="../js/validation.js"></script>
+  <script type="text/javascript" src="../js/sheet.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- Reference copy of the HTML that login.php outputs, filled with sample data. Not used by the site. -->
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log in | Penni Pinched</title>
+  <link rel="stylesheet" type="text/css" href="../css/style.css" />
+  <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico" />
+</head>
+<body>
+
+  <!-- Header -->
+  <div id="site-header">
+    <div class="container">
+            <a href="../index.php" class="logo">Penni<span>Pinched</span></a>
+      <div id="main-nav">
+        <a href="../index.php">Home</a>
+        <a href="../login.php">Login</a>
+        <a href="../register.php" class="btn btn-primary">Register</a>
+      </div>
+          </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Login form -->
+    <div id="form-box" class="card">
+      <h2>Log in</h2>
+      <p class="error"></p>
+      <form action="../login.php" method="post">
+        <input type="hidden" name="csrf" value="" />        <div class="field">
+          <label for="login-name">Username or email</label>
+          <input type="text" id="login-name" name="login-name" value="" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" />
+        </div>
+        <input type="submit" class="btn btn-primary" value="Log in" />
+      </form>
+      <p class="form-switch">New here? <a href="../register.php">Create an account</a></p>
+    </div>
+   </div>
+
+  <!-- Footer -->
+  <div id="site-footer">
+    <div class="container">For a rainy day!</div>
+  </div>
+
+</body>
+</html>

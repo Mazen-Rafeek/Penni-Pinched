@@ -1,0 +1,178 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- Reference copy of the HTML that sheet.php (Categories tab) outputs, filled with sample data. Not used by the site. -->
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apartment 4B | Penni Pinched</title>
+  <link rel="stylesheet" type="text/css" href="../css/style.css" />
+  <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico" />
+</head>
+<body>
+
+  <!-- Header -->
+  <div id="site-header">
+    <div class="container">
+            <a href="../dashboard.php" class="logo">Penni<span>Pinched</span></a>
+      <div id="main-nav">
+        <a href="../dashboard.php">My sheets</a>
+        <span class="nav-user">ahmed</span>
+        <form id="logout-form" action="../logout.php" method="post">
+          <input type="hidden" name="csrf" value="" />          <input type="submit" class="link-button" value="Log out" />
+        </form>
+      </div>
+          </div>
+  </div>
+
+  <div class="container">
+
+    <a href="../dashboard.php" class="back-link">&larr; My sheets</a>
+    <div id="sheet-head">
+      <h1>Apartment 4B</h1>
+      <span class="badge badge-admin">Admin</span>
+    </div>
+
+    <!-- Tabs -->
+    <div id="tabs">
+            <a href="../sheet.php?sheet=1&amp;tab=overview">Overview</a>
+            <a href="../sheet.php?sheet=1&amp;tab=transactions">Transactions</a>
+            <a href="../sheet.php?sheet=1&amp;tab=categories" class="active">Categories</a>
+            <a href="../sheet.php?sheet=1&amp;tab=members">Members</a>
+          </div>
+
+
+
+    <h2 class="section-title">Categories</h2>
+    <div class="card box">
+      <h3>Add a category</h3>
+      <form action="../sheet.php?sheet=1&amp;tab=categories" method="post" class="inline-form">
+        <input type="hidden" name="csrf" value="" />        <input type="hidden" name="action" value="add-category" />
+        <input type="text" name="category-name" maxlength="30" />
+        <input type="submit" class="btn btn-primary" value="Add" />
+        <span class="error"></span>
+      </form>
+    </div>
+
+    <div class="card">
+      <p class="error"></p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Category</th><th>Used by</th><th>Rename</th><th></th></tr></thead>
+          <tbody>
+                        <tr>
+              <td>Allowance</td>
+              <td>1 transaction</td>
+              <td>
+                <form action="../sheet.php?sheet=1&amp;tab=categories" method="post" class="inline-form">
+                  <input type="hidden" name="csrf" value="" />                  <input type="hidden" name="action" value="rename-category" />
+                  <input type="hidden" name="category-id" value="5" />
+                  <input type="text" name="category-name" value="Allowance" maxlength="30" />
+                  <input type="submit" class="btn btn-outline btn-small" value="Rename" />
+                  <span class="error"></span>
+                </form>
+              </td>
+              <td class="actions">
+                <form action="../sheet.php?sheet=1&amp;tab=categories" method="post">
+                  <input type="hidden" name="csrf" value="" />                  <input type="hidden" name="action" value="remove-category" />
+                  <input type="hidden" name="category-id" value="5" />
+                  <input type="submit" class="btn btn-outline btn-small" value="Remove" />
+                </form>
+              </td>
+            </tr>
+                        <tr>
+              <td>Groceries</td>
+              <td>1 transaction</td>
+              <td>
+                <form action="../sheet.php?sheet=1&amp;tab=categories" method="post" class="inline-form">
+                  <input type="hidden" name="csrf" value="" />                  <input type="hidden" name="action" value="rename-category" />
+                  <input type="hidden" name="category-id" value="2" />
+                  <input type="text" name="category-name" value="Groceries" maxlength="30" />
+                  <input type="submit" class="btn btn-outline btn-small" value="Rename" />
+                  <span class="error"></span>
+                </form>
+              </td>
+              <td class="actions">
+                <form action="../sheet.php?sheet=1&amp;tab=categories" method="post">
+                  <input type="hidden" name="csrf" value="" />                  <input type="hidden" name="action" value="remove-category" />
+                  <input type="hidden" name="category-id" value="2" />
+                  <input type="submit" class="btn btn-outline btn-small" value="Remove" />
+                </form>
+              </td>
+            </tr>
+                        <tr>
+              <td>Rent</td>
+              <td>1 transaction</td>
+              <td>
+                <form action="../sheet.php?sheet=1&amp;tab=categories" method="post" class="inline-form">
+                  <input type="hidden" name="csrf" value="" />                  <input type="hidden" name="action" value="rename-category" />
+                  <input type="hidden" name="category-id" value="1" />
+                  <input type="text" name="category-name" value="Rent" maxlength="30" />
+                  <input type="submit" class="btn btn-outline btn-small" value="Rename" />
+                  <span class="error"></span>
+                </form>
+              </td>
+              <td class="actions">
+                <form action="../sheet.php?sheet=1&amp;tab=categories" method="post">
+                  <input type="hidden" name="csrf" value="" />                  <input type="hidden" name="action" value="remove-category" />
+                  <input type="hidden" name="category-id" value="1" />
+                  <input type="submit" class="btn btn-outline btn-small" value="Remove" />
+                </form>
+              </td>
+            </tr>
+                        <tr>
+              <td>Salary</td>
+              <td>1 transaction</td>
+              <td>
+                <form action="../sheet.php?sheet=1&amp;tab=categories" method="post" class="inline-form">
+                  <input type="hidden" name="csrf" value="" />                  <input type="hidden" name="action" value="rename-category" />
+                  <input type="hidden" name="category-id" value="4" />
+                  <input type="text" name="category-name" value="Salary" maxlength="30" />
+                  <input type="submit" class="btn btn-outline btn-small" value="Rename" />
+                  <span class="error"></span>
+                </form>
+              </td>
+              <td class="actions">
+                <form action="../sheet.php?sheet=1&amp;tab=categories" method="post">
+                  <input type="hidden" name="csrf" value="" />                  <input type="hidden" name="action" value="remove-category" />
+                  <input type="hidden" name="category-id" value="4" />
+                  <input type="submit" class="btn btn-outline btn-small" value="Remove" />
+                </form>
+              </td>
+            </tr>
+                        <tr>
+              <td>Utilities</td>
+              <td>1 transaction</td>
+              <td>
+                <form action="../sheet.php?sheet=1&amp;tab=categories" method="post" class="inline-form">
+                  <input type="hidden" name="csrf" value="" />                  <input type="hidden" name="action" value="rename-category" />
+                  <input type="hidden" name="category-id" value="3" />
+                  <input type="text" name="category-name" value="Utilities" maxlength="30" />
+                  <input type="submit" class="btn btn-outline btn-small" value="Rename" />
+                  <span class="error"></span>
+                </form>
+              </td>
+              <td class="actions">
+                <form action="../sheet.php?sheet=1&amp;tab=categories" method="post">
+                  <input type="hidden" name="csrf" value="" />                  <input type="hidden" name="action" value="remove-category" />
+                  <input type="hidden" name="category-id" value="3" />
+                  <input type="submit" class="btn btn-outline btn-small" value="Remove" />
+                </form>
+              </td>
+            </tr>
+                                  </tbody>
+        </table>
+      </div>
+    </div>
+
+
+  </div>
+
+  <!-- Footer -->
+  <div id="site-footer">
+    <div class="container">For a rainy day!</div>
+  </div>
+
+  <script type="text/javascript" src="../js/validation.js"></script>
+  <script type="text/javascript" src="../js/sheet.js"></script>
+</body>
+</html>

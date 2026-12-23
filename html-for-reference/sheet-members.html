@@ -1,0 +1,109 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- Reference copy of the HTML that sheet.php (Members tab, admin only) outputs, filled with sample data. Not used by the site. -->
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apartment 4B | Penni Pinched</title>
+  <link rel="stylesheet" type="text/css" href="../css/style.css" />
+  <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico" />
+</head>
+<body>
+
+  <!-- Header -->
+  <div id="site-header">
+    <div class="container">
+            <a href="../dashboard.php" class="logo">Penni<span>Pinched</span></a>
+      <div id="main-nav">
+        <a href="../dashboard.php">My sheets</a>
+        <span class="nav-user">ahmed</span>
+        <form id="logout-form" action="../logout.php" method="post">
+          <input type="hidden" name="csrf" value="" />          <input type="submit" class="link-button" value="Log out" />
+        </form>
+      </div>
+          </div>
+  </div>
+
+  <div class="container">
+
+    <a href="../dashboard.php" class="back-link">&larr; My sheets</a>
+    <div id="sheet-head">
+      <h1>Apartment 4B</h1>
+      <span class="badge badge-admin">Admin</span>
+    </div>
+
+    <!-- Tabs -->
+    <div id="tabs">
+            <a href="../sheet.php?sheet=1&amp;tab=overview">Overview</a>
+            <a href="../sheet.php?sheet=1&amp;tab=transactions">Transactions</a>
+            <a href="../sheet.php?sheet=1&amp;tab=categories">Categories</a>
+            <a href="../sheet.php?sheet=1&amp;tab=members" class="active">Members</a>
+          </div>
+
+
+
+
+    <h2 class="section-title">Members</h2>
+    <div class="card box">
+      <span class="summary-label">Join code</span>
+      <span id="join-code-value">K7M2QX9A</span>
+    </div>
+
+        <div class="card box">
+      <h3>Pending requests</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <tbody>
+                        <tr>
+              <td>sara</td>
+              <td>Requested 2026-11-19</td>
+              <td class="actions">
+                                <form action="../sheet.php?sheet=1&amp;tab=members" method="post" class="inline-form">
+                  <input type="hidden" name="csrf" value="" />                  <input type="hidden" name="action" value="approve" />
+                  <input type="hidden" name="user-id" value="3" />
+                  <input type="submit" class="btn btn-outline btn-small" value="Approve" />
+                </form>
+                                <form action="../sheet.php?sheet=1&amp;tab=members" method="post" class="inline-form">
+                  <input type="hidden" name="csrf" value="" />                  <input type="hidden" name="action" value="deny" />
+                  <input type="hidden" name="user-id" value="3" />
+                  <input type="submit" class="btn btn-outline btn-small" value="Deny" />
+                </form>
+                              </td>
+            </tr>
+                                  </tbody>
+        </table>
+      </div>
+    </div>
+        <div class="card box">
+      <h3>Approved members</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <tbody>
+                        <tr>
+              <td>ahmed</td>
+              <td>Admin</td>
+              <td class="actions">
+                              </td>
+            </tr>
+                        <tr>
+              <td>mazin</td>
+              <td>Member</td>
+              <td class="actions">
+                              </td>
+            </tr>
+                                  </tbody>
+        </table>
+      </div>
+    </div>
+    
+  </div>
+
+  <!-- Footer -->
+  <div id="site-footer">
+    <div class="container">For a rainy day!</div>
+  </div>
+
+  <script type="text/javascript" src="../js/validation.js"></script>
+  <script type="text/javascript" src="../js/sheet.js"></script>
+</body>
+</html>
