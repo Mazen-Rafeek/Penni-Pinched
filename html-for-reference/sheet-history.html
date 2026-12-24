@@ -104,6 +104,11 @@
               <td class="actions">
                 <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;edit=5" class="btn btn-outline btn-small">Edit</a>
                 <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;history=5" class="btn btn-outline btn-small">History</a>
+                <form action="../sheet.php?sheet=1&amp;tab=transactions" method="post" class="inline-form">
+                  <input type="hidden" name="csrf" value="" />                  <input type="hidden" name="action" value="delete-transaction" />
+                  <input type="hidden" name="transaction-id" value="5" />
+                  <input type="submit" class="btn btn-outline btn-small confirm" value="Delete" />
+                </form>
               </td>
             </tr>
                         <tr class="expense">
@@ -116,6 +121,11 @@
               <td class="actions">
                 <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;edit=4" class="btn btn-outline btn-small">Edit</a>
                 <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;history=4" class="btn btn-outline btn-small">History</a>
+                <form action="../sheet.php?sheet=1&amp;tab=transactions" method="post" class="inline-form">
+                  <input type="hidden" name="csrf" value="" />                  <input type="hidden" name="action" value="delete-transaction" />
+                  <input type="hidden" name="transaction-id" value="4" />
+                  <input type="submit" class="btn btn-outline btn-small confirm" value="Delete" />
+                </form>
               </td>
             </tr>
                         <tr class="income">
@@ -128,6 +138,11 @@
               <td class="actions">
                 <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;edit=3" class="btn btn-outline btn-small">Edit</a>
                 <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;history=3" class="btn btn-outline btn-small">History</a>
+                <form action="../sheet.php?sheet=1&amp;tab=transactions" method="post" class="inline-form">
+                  <input type="hidden" name="csrf" value="" />                  <input type="hidden" name="action" value="delete-transaction" />
+                  <input type="hidden" name="transaction-id" value="3" />
+                  <input type="submit" class="btn btn-outline btn-small confirm" value="Delete" />
+                </form>
               </td>
             </tr>
                         <tr class="income">
@@ -140,6 +155,11 @@
               <td class="actions">
                 <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;edit=2" class="btn btn-outline btn-small">Edit</a>
                 <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;history=2" class="btn btn-outline btn-small">History</a>
+                <form action="../sheet.php?sheet=1&amp;tab=transactions" method="post" class="inline-form">
+                  <input type="hidden" name="csrf" value="" />                  <input type="hidden" name="action" value="delete-transaction" />
+                  <input type="hidden" name="transaction-id" value="2" />
+                  <input type="submit" class="btn btn-outline btn-small confirm" value="Delete" />
+                </form>
               </td>
             </tr>
                         <tr class="expense">
@@ -152,6 +172,11 @@
               <td class="actions">
                 <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;edit=1" class="btn btn-outline btn-small">Edit</a>
                 <a href="../sheet.php?sheet=1&amp;tab=transactions&amp;history=1" class="btn btn-outline btn-small">History</a>
+                <form action="../sheet.php?sheet=1&amp;tab=transactions" method="post" class="inline-form">
+                  <input type="hidden" name="csrf" value="" />                  <input type="hidden" name="action" value="delete-transaction" />
+                  <input type="hidden" name="transaction-id" value="1" />
+                  <input type="submit" class="btn btn-outline btn-small confirm" value="Delete" />
+                </form>
               </td>
             </tr>
                                   </tbody>
@@ -159,6 +184,23 @@
       </div>
     </div>
 
+        <!-- Deleted -->
+    <h2 class="section-title">Deleted</h2>
+    <div class="card">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Transaction</th><th>Deleted</th><th></th></tr></thead>
+          <tbody>
+                        <tr>
+              <td>Expense | Groceries | 640.00 | 2026-11-05 | Entered twice</td>
+              <td>2026-11-19 11:20</td>
+              <td class="actions"><a href="../sheet.php?sheet=1&amp;tab=transactions&amp;history=6" class="btn btn-outline btn-small">History</a></td>
+            </tr>
+                      </tbody>
+        </table>
+      </div>
+    </div>
+    
 
 
   </div>

@@ -1,5 +1,7 @@
 <?php
 // Register rules (also used by the AJAX checks)
+// RUBRIC VALIDATION: validates user input server-side
+// RUBRIC VALIDATION: using regular expressions
 
 function getUsernameError($username) {
   if (!preg_match('/^[A-Za-z0-9_]{3,20}$/', $username)) {

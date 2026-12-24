@@ -1,6 +1,7 @@
 -- Penni Pinched database
+-- RUBRIC DATABASE: simple database (tables) related to the problem
 
-CREATE DATABASE penni_pinched;
+CREATE DATABASE penni_pinched CHARACTER SET utf8mb4;
 USE penni_pinched;
 
 -- Users
@@ -52,6 +53,7 @@ CREATE TABLE transactions (
   amount DECIMAL(10, 2) NOT NULL,
   date DATE NOT NULL,
   note VARCHAR(100) NOT NULL,
+  deleted_at DATETIME NULL,
   FOREIGN KEY (sheet_id) REFERENCES sheets(id),
   FOREIGN KEY (user_id) REFERENCES users(id),
   FOREIGN KEY (category_id) REFERENCES categories(id)

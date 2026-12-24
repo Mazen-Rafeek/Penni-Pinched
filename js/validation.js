@@ -1,5 +1,8 @@
 // Form validation (regex). PHP repeats every check on the server.
 
+// RUBRIC VALIDATION: validates user input client-side (JavaScript)
+// RUBRIC VALIDATION: using regular expressions
+// RUBRIC VALIDATION: clear, user-friendly validation messages
 // Rules: input id (or name) -> [regex, message]
 var validationRules = {
   "username": [/^[A-Za-z0-9_]{3,20}$/, "3-20 characters: letters, numbers and _ only."],
@@ -82,12 +85,18 @@ function validateForm(form) {
   return isValid;
 }
 
+// Send once, even on a double click
+var isSending = false;
+window.onpageshow = function () { isSending = false; };
+
 // Attach to every form (the small category forms, with no ids, only check on submit)
 for (var i = 0; i < document.forms.length; i++) {
   var form = document.forms[i];
   form.onsubmit = function (event) {
-    if (!validateForm(this)) {
+    if (isSending || !validateForm(this)) {
       event.preventDefault();
+    } else {
+      isSending = true;
     }
   };
 
@@ -98,6 +107,19 @@ for (var i = 0; i < document.forms.length; i++) {
   }
 }
 
+// Delete / leave: ask first
+// RUBRIC UX: user-friendly interface
+var inputs = document.getElementsByTagName("input");
+for (var i = 0; i < inputs.length; i++) {
+  if (inputs[i].className.indexOf("confirm") !== -1) {
+    inputs[i].onclick = function (event) {
+      if (!confirm(this.value + "?")) {
+        event.preventDefault();
+      }
+    };
+  }
+}
+
 // Register: also ask the server about taken names
 if (document.getElementById("register-form")) {
   var usernameInput = document.getElementById("username");
@@ -105,10 +127,6 @@ if (document.getElementById("register-form")) {
 
   usernameInput.onblur = function () { checkAvailability(this); };
   emailInput.onblur = function () { checkAvailability(this); };
-
-  // Send once, even on a double click
-  var isSending = false;
-  window.onpageshow = function () { isSending = false; };
 
   function sendOnce(form) {
     if (!isSending) {

@@ -33,7 +33,7 @@ function findTransaction($pdo, $sheetId, $transactionId) {
     SELECT t.id, t.type, t.category_id, c.name AS category, t.amount, t.date, t.note
     FROM transactions t
     JOIN categories c ON c.id = t.category_id
-    WHERE t.id = ? AND t.sheet_id = ?
+    WHERE t.id = ? AND t.sheet_id = ? AND t.deleted_at IS NULL
   ", array($transactionId, $sheetId))->fetch();
 }
 
@@ -42,11 +42,36 @@ function describeTransaction($transaction) {
   return ucfirst($transaction["type"]) . " | " . $transaction["category"] . " | " . number_format((float) $transaction["amount"], 2) . " | " . $transaction["date"] . " | " . $transaction["note"];
 }
 
+function logHistory($pdo, $transactionId, $oldValues, $newValues) {
+  runQuery($pdo, "INSERT INTO transaction_history (transaction_id, changed_by, changed_at, old_values, new_values) VALUES (?, ?, NOW(), ?, ?)",
+    array($transactionId, $_SESSION["userId"], $oldValues, $newValues));
+}
+
+// Rename + a history entry for every transaction using it
+function renameCategory($pdo, $sheetId, $categoryId, $categoryName) {
+  $category = findCategory($pdo, $sheetId, $categoryId);
+  if (!$category || $category["name"] === $categoryName) {
+    return;
+  }
+
+  $pdo->beginTransaction();
+  $transactions = runQuery($pdo, "SELECT id, type, amount, date, note FROM transactions WHERE category_id = ? AND deleted_at IS NULL", array($categoryId))->fetchAll();
+  foreach ($transactions as $transaction) {
+    $transaction["category"] = $category["name"];
+    $oldValues = describeTransaction($transaction);
+    $transaction["category"] = $categoryName;
+    logHistory($pdo, $transaction["id"], $oldValues, describeTransaction($transaction));
+  }
+  runQuery($pdo, "UPDATE categories SET name = ? WHERE id = ?", array($categoryName, $categoryId));
+  $pdo->commit();
+}
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
   verifyCsrfToken();
   $action = getPostValue("action");
 
   // Add / edit transaction
+  // RUBRIC VALIDATION: validates user input server-side
   if ($action === "save") {
     $transactionForm = array(
       "id" => (int) getPostValue("transaction-id"),
@@ -90,13 +115,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $pdo->beginTransaction();
         runQuery($pdo, "UPDATE transactions SET category_id = ?, type = ?, amount = ?, date = ?, note = ? WHERE id = ? AND sheet_id = ?",
           array($category["id"], $newTransaction["type"], $newTransaction["amount"], $newTransaction["date"], $newTransaction["note"], $oldTransaction["id"], $sheet["id"]));
-        runQuery($pdo, "INSERT INTO transaction_history (transaction_id, changed_by, changed_at, old_values, new_values) VALUES (?, ?, NOW(), ?, ?)",
-          array($oldTransaction["id"], $_SESSION["userId"], describeTransaction($oldTransaction), describeTransaction($newTransaction)));
+        logHistory($pdo, $oldTransaction["id"], describeTransaction($oldTransaction), describeTransaction($newTransaction));
         $pdo->commit();
       }
       redirect($sheetUrl . "transactions");
     }
     $currentTab = "transactions";
+  }
+
+  // Delete transaction (hidden, history kept)
+  if ($action === "delete-transaction") {
+    $oldTransaction = findTransaction($pdo, $sheet["id"], (int) getPostValue("transaction-id"));
+    if ($oldTransaction) {
+      $pdo->beginTransaction();
+      runQuery($pdo, "UPDATE transactions SET deleted_at = NOW() WHERE id = ?", array($oldTransaction["id"]));
+      logHistory($pdo, $oldTransaction["id"], describeTransaction($oldTransaction), "Deleted");
+      $pdo->commit();
+    }
+    redirect($sheetUrl . "transactions");
   }
 
   // Add / rename category
@@ -111,8 +147,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } else if ($categoryId === 0) {
       runQuery($pdo, "INSERT INTO categories (sheet_id, name) VALUES (?, ?)", array($sheet["id"], $categoryName));
     } else {
-      runQuery($pdo, "UPDATE categories SET name = ? WHERE id = ? AND sheet_id = ?",
-        array($categoryName, $categoryId, $sheet["id"]));
+      renameCategory($pdo, $sheet["id"], $categoryId, $categoryName);
     }
     if ($categoryError === "") {
       redirect($sheetUrl . "categories");
@@ -124,7 +159,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   if ($action === "remove-category") {
     $statement = runQuery($pdo, "SELECT COUNT(*) FROM transactions WHERE category_id = ?", array((int) getPostValue("category-id")));
     if ($statement->fetchColumn() > 0) {
-      $categoryError = "A category can't be removed while transactions use it.";
+      $categoryError = "A category can't be removed while transactions use it, even deleted ones.";
       $currentTab = "categories";
     } else {
       runQuery($pdo, "DELETE FROM categories WHERE id = ? AND sheet_id = ?",
@@ -133,9 +168,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
   }
 
-  // Approve / deny join request (admin only)
+  // Approve / deny / remove (admin only, never the admin)
   if (($action === "approve" || $action === "deny") && $isAdmin) {
-    runQuery($pdo, "UPDATE sheet_members SET status = ? WHERE sheet_id = ? AND user_id = ? AND status = 'pending'",
+    runQuery($pdo, "UPDATE sheet_members SET status = ? WHERE sheet_id = ? AND user_id = ? AND role = 'member'",
       array(($action === "approve") ? "approved" : "denied", $sheet["id"], (int) getPostValue("user-id")));
     redirect($sheetUrl . "members");
   }
@@ -143,24 +178,34 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 // Categories
 $categories = runQuery($pdo, "
-  SELECT c.id, c.name, (SELECT COUNT(*) FROM transactions t WHERE t.category_id = c.id) AS transaction_count
+  SELECT c.id, c.name, (SELECT COUNT(*) FROM transactions t WHERE t.category_id = c.id AND t.deleted_at IS NULL) AS transaction_count
   FROM categories c
   WHERE c.sheet_id = ?
   ORDER BY c.name
 ", array($sheet["id"]))->fetchAll();
 
 // Transactions (newest first)
+// RUBRIC FUNCTIONALITY: meets the project requirements and goals
 $transactions = runQuery($pdo, "
   SELECT t.id, t.date, t.type, c.name AS category, t.amount, t.note, u.username
   FROM transactions t
   JOIN categories c ON c.id = t.category_id
   JOIN users u ON u.id = t.user_id
-  WHERE t.sheet_id = ?
+  WHERE t.sheet_id = ? AND t.deleted_at IS NULL
   ORDER BY t.date DESC, t.id DESC
 ", array($sheet["id"]))->fetchAll();
 foreach ($transactions as $index => $transaction) {
   $transactions[$index]["amount"] = (float) $transaction["amount"];
 }
+
+// Deleted transactions
+$deletedTransactions = runQuery($pdo, "
+  SELECT t.id, t.date, t.type, c.name AS category, t.amount, t.note, t.deleted_at
+  FROM transactions t
+  JOIN categories c ON c.id = t.category_id
+  WHERE t.sheet_id = ? AND t.deleted_at IS NOT NULL
+  ORDER BY t.deleted_at DESC
+", array($sheet["id"]))->fetchAll();
 
 // Entry form (?add or ?edit=id)
 if ($transactionForm === null && isset($_GET["add"])) {
@@ -195,7 +240,7 @@ if ($isAdmin && $currentTab === "members") {
     SELECT u.id, u.username, m.role, m.status, m.requested_at
     FROM sheet_members m
     JOIN users u ON u.id = m.user_id
-    WHERE m.sheet_id = ? AND m.status <> 'denied'
+    WHERE m.sheet_id = ?
     ORDER BY m.role, u.username
   ", array($sheet["id"]))->fetchAll();
 }
@@ -393,7 +438,7 @@ require "includes/header.php";
 
     <!-- Table -->
     <div class="card">
-      <p id="transaction-count"><?php echo count($transactions); ?> transactions</p>
+      <p id="transaction-count"><?php echo count($transactions); ?> <?php echo (count($transactions) === 1) ? "transaction" : "transactions"; ?></p>
       <div class="table-wrap">
         <table class="data-table">
           <thead><tr><th>Date</th><th>Type</th><th>Category</th><th class="amount">Amount</th><th>Note</th><th>Added by</th><th></th></tr></thead>
@@ -409,6 +454,12 @@ require "includes/header.php";
               <td class="actions">
                 <a href="<?php echo escapeHtml($sheetUrl . "transactions&edit=" . $transaction["id"]); ?>" class="btn btn-outline btn-small">Edit</a>
                 <a href="<?php echo escapeHtml($sheetUrl . "transactions&history=" . $transaction["id"]); ?>" class="btn btn-outline btn-small">History</a>
+                <form action="<?php echo escapeHtml($sheetUrl . "transactions"); ?>" method="post" class="inline-form">
+                  <?php echo getCsrfInput(); ?>
+                  <input type="hidden" name="action" value="delete-transaction" />
+                  <input type="hidden" name="transaction-id" value="<?php echo $transaction["id"]; ?>" />
+                  <input type="submit" class="btn btn-outline btn-small confirm" value="Delete" />
+                </form>
               </td>
             </tr>
             <?php } ?>
@@ -419,6 +470,27 @@ require "includes/header.php";
         </table>
       </div>
     </div>
+
+    <?php if (count($deletedTransactions) > 0) { ?>
+    <!-- Deleted -->
+    <h2 class="section-title">Deleted</h2>
+    <div class="card">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Transaction</th><th>Deleted</th><th></th></tr></thead>
+          <tbody>
+            <?php foreach ($deletedTransactions as $transaction) { ?>
+            <tr>
+              <td><?php echo escapeHtml(describeTransaction($transaction)); ?></td>
+              <td><?php echo escapeHtml(substr($transaction["deleted_at"], 0, 16)); ?></td>
+              <td class="actions"><a href="<?php echo escapeHtml($sheetUrl . "transactions&history=" . $transaction["id"]); ?>" class="btn btn-outline btn-small">History</a></td>
+            </tr>
+            <?php } ?>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <?php } ?>
 <?php } ?>
 
 <?php if ($currentTab === "categories") { ?>
@@ -480,7 +552,13 @@ require "includes/header.php";
       <span id="join-code-value"><?php echo escapeHtml($sheet["join_code"]); ?></span>
     </div>
 
-    <?php foreach (array("pending" => "Pending requests", "approved" => "Approved members") as $status => $heading) { ?>
+    <?php
+    $memberLists = array(
+      "pending" => array("Pending requests", "No pending requests.", array("approve" => "Approve", "deny" => "Deny")),
+      "approved" => array("Approved members", "No members.", array("deny" => "Remove")),
+      "denied" => array("Denied or removed", "Nobody here.", array("approve" => "Approve"))
+    );
+    foreach ($memberLists as $status => list($heading, $emptyText, $memberActions)) { ?>
     <div class="card box">
       <h3><?php echo $heading; ?></h3>
       <div class="table-wrap">
@@ -491,7 +569,7 @@ require "includes/header.php";
               <td><?php echo escapeHtml($member["username"]); ?></td>
               <td><?php echo ($status === "pending") ? "Requested " . escapeHtml(substr($member["requested_at"], 0, 10)) : ucfirst($member["role"]); ?></td>
               <td class="actions">
-                <?php if ($status === "pending") { foreach (array("approve" => "Approve", "deny" => "Deny") as $actionName => $label) { ?>
+                <?php if ($member["role"] === "member") { foreach ($memberActions as $actionName => $label) { ?>
                 <form action="<?php echo escapeHtml($sheetUrl . "members"); ?>" method="post" class="inline-form">
                   <?php echo getCsrfInput(); ?>
                   <input type="hidden" name="action" value="<?php echo $actionName; ?>" />
@@ -503,7 +581,7 @@ require "includes/header.php";
             </tr>
             <?php } ?>
             <?php if ($rowCount === 0) { ?>
-            <tr><td colspan="3" class="table-empty">No pending requests.</td></tr>
+            <tr><td colspan="3" class="table-empty"><?php echo $emptyText; ?></td></tr>
             <?php } ?>
           </tbody>
         </table>

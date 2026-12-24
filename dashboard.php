@@ -55,6 +55,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       redirect("dashboard.php");
     }
   }
+
+  // Leave sheet (members only)
+  if (getPostValue("action") === "leave-sheet") {
+    runQuery($pdo, "DELETE FROM sheet_members WHERE sheet_id = ? AND user_id = ? AND role = 'member' AND status = 'approved'",
+      array((int) getPostValue("sheet-id"), $userId));
+    redirect("dashboard.php");
+  }
 }
 
 // My sheets
@@ -93,6 +100,14 @@ require "includes/header.php";
         <h3><a href="sheet.php?sheet=<?php echo $sheet["id"]; ?>"><?php echo escapeHtml($sheet["name"]); ?></a></h3>
         <p><?php echo $sheet["member_count"]; ?> <?php echo ($sheet["member_count"] == 1) ? "member" : "members"; ?></p>
         <span class="badge badge-<?php echo $sheet["role"]; ?>"><?php echo ucfirst($sheet["role"]); ?></span>
+        <?php if ($sheet["role"] === "member") { ?>
+        <form action="dashboard.php" method="post" class="inline-form">
+          <?php echo getCsrfInput(); ?>
+          <input type="hidden" name="action" value="leave-sheet" />
+          <input type="hidden" name="sheet-id" value="<?php echo $sheet["id"]; ?>" />
+          <input type="submit" class="btn btn-outline btn-small confirm" value="Leave" />
+        </form>
+        <?php } ?>
       </div>
       <?php } ?>
     </div>

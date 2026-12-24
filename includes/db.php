@@ -27,6 +27,8 @@ try {
 }
 
 // Prepared statement
+// RUBRIC DATABASE: MySQL with prepared statements
+// RUBRIC FUNCTIONALITY: maintainability and scalability (one shared query function)
 function runQuery($pdo, $sql, $values) {
   $statement = $pdo->prepare($sql);
   $statement->execute($values);

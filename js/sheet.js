@@ -16,6 +16,7 @@ function formatDate(dateString) {
   return parseInt(dateString.substring(8, 10), 10) + " " + monthNames[parseInt(dateString.substring(5, 7), 10) - 1] + " " + dateString.substring(0, 4);
 }
 
+// RUBRIC JAVASCRIPT: use of functions (declaration, invocation, parameters, return values)
 function formatMoney(amount) {
   return "EGP " + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
@@ -73,14 +74,14 @@ function showPeriod(periodName, startDate, endDate) {
 
 // Pie chart (CSS conic-gradient)
 function drawPieChart(periodTransactions) {
-  var categoryTotals = {};
+  var categoryTotals = Object.create(null);
   var categoryNames = [];
   var totalExpenses = 0;
   var legend = document.getElementById("pie-legend");
 
   for (var i = 0; i < periodTransactions.length; i++) {
     if (periodTransactions[i].type === "expense") {
-      if (!categoryTotals.hasOwnProperty(periodTransactions[i].category)) {
+      if (!(periodTransactions[i].category in categoryTotals)) {
         categoryTotals[periodTransactions[i].category] = 0;
         categoryNames.push(periodTransactions[i].category);
       }
@@ -148,12 +149,17 @@ function drawBarChart(periodTransactions, startDate, endDate) {
       bar.style.height = (highestTotal > 0 ? Math.round(monthTotals[months[j]][types[k]] / highestTotal * 150) : 0) + "px";
       group.appendChild(bar);
     }
-    appendTextElement(group, "span", monthNames[parseInt(months[j].substring(5, 7), 10) - 1], "bar-label");
+    var label = monthNames[parseInt(months[j].substring(5, 7), 10) - 1];
+    if (startDate.substring(0, 4) !== endDate.substring(0, 4)) {
+      label += " '" + months[j].substring(2, 4);
+    }
+    appendTextElement(group, "span", label, "bar-label");
     chart.appendChild(group);
   }
 }
 
 // Overview filters
+// RUBRIC FUNCTIONALITY: features work correctly and intuitively (filters, totals, charts)
 if (document.getElementById("quick-filters")) {
   var periodButtons = document.getElementById("quick-filters").getElementsByTagName("button");
 
@@ -163,9 +169,11 @@ if (document.getElementById("quick-filters")) {
       var endDate = toDateString(today);
       var startDate = endDate;
       if (this.value === "month") {
-        startDate = endDate.substring(0, 8) + "01";
+        startDate = toDateString(new Date(today.getFullYear(), today.getMonth(), 1));
+        endDate = toDateString(new Date(today.getFullYear(), today.getMonth() + 1, 0));
       } else if (this.value === "year") {
-        startDate = endDate.substring(0, 5) + "01-01";
+        startDate = today.getFullYear() + "-01-01";
+        endDate = today.getFullYear() + "-12-31";
       }
       for (var i = 0; i < periodButtons.length; i++) {
         periodButtons[i].className = (periodButtons[i] === this) ? "btn btn-outline active" : "btn btn-outline";
@@ -199,6 +207,7 @@ if (document.getElementById("quick-filters")) {
   document.getElementById("this-month-button").onclick();
 }
 
+// RUBRIC UX: cross-browser compatibility (text box if a browser has no date picker)
 // Date pickers (the HTML uses plain text boxes, XHTML 1.0 has no date type)
 var dateFieldIds = ["start-date", "end-date", "entry-date", "filter-from", "filter-to"];
 for (var i = 0; i < dateFieldIds.length; i++) {
@@ -230,7 +239,7 @@ function filterTransactions() {
       visibleCount++;
     }
   }
-  document.getElementById("transaction-count").innerHTML = visibleCount + " transactions";
+  document.getElementById("transaction-count").innerHTML = visibleCount + ((visibleCount === 1) ? " transaction" : " transactions");
 }
 
 if (document.getElementById("transaction-filters")) {

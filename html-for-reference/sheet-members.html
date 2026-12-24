@@ -89,9 +89,24 @@
               <td>mazin</td>
               <td>Member</td>
               <td class="actions">
+                                <form action="../sheet.php?sheet=1&amp;tab=members" method="post" class="inline-form">
+                  <input type="hidden" name="csrf" value="" />                  <input type="hidden" name="action" value="deny" />
+                  <input type="hidden" name="user-id" value="2" />
+                  <input type="submit" class="btn btn-outline btn-small" value="Remove" />
+                </form>
                               </td>
             </tr>
                                   </tbody>
+        </table>
+      </div>
+    </div>
+        <div class="card box">
+      <h3>Denied or removed</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <tbody>
+                                    <tr><td colspan="3" class="table-empty">Nobody here.</td></tr>
+                      </tbody>
         </table>
       </div>
     </div>
