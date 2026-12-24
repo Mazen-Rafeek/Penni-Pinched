@@ -3,7 +3,7 @@
 var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 var pieColors = ["#d65d0e", "#d79921", "#98971a", "#689d6a", "#458588", "#b16286", "#cc241d", "#928374"];
 
-// Helpers
+// Helpers (reusable functions: parameters, return values)
 function padTwoDigits(number) {
   return (number < 10) ? "0" + number : "" + number;
 }
@@ -16,7 +16,6 @@ function formatDate(dateString) {
   return parseInt(dateString.substring(8, 10), 10) + " " + monthNames[parseInt(dateString.substring(5, 7), 10) - 1] + " " + dateString.substring(0, 4);
 }
 
-// RUBRIC JAVASCRIPT: use of functions (declaration, invocation, parameters, return values)
 function formatMoney(amount) {
   return "EGP " + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
@@ -159,7 +158,6 @@ function drawBarChart(periodTransactions, startDate, endDate) {
 }
 
 // Overview filters
-// RUBRIC FUNCTIONALITY: features work correctly and intuitively (filters, totals, charts)
 if (document.getElementById("quick-filters")) {
   var periodButtons = document.getElementById("quick-filters").getElementsByTagName("button");
 
@@ -207,8 +205,7 @@ if (document.getElementById("quick-filters")) {
   document.getElementById("this-month-button").onclick();
 }
 
-// RUBRIC UX: cross-browser compatibility (text box if a browser has no date picker)
-// Date pickers (the HTML uses plain text boxes, XHTML 1.0 has no date type)
+// Date pickers (cross-browser: stays a text box if not supported)
 var dateFieldIds = ["start-date", "end-date", "entry-date", "filter-from", "filter-to"];
 for (var i = 0; i < dateFieldIds.length; i++) {
   if (document.getElementById(dateFieldIds[i])) {

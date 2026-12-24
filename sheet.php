@@ -70,8 +70,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   verifyCsrfToken();
   $action = getPostValue("action");
 
-  // Add / edit transaction
-  // RUBRIC VALIDATION: validates user input server-side
+  // Add / edit transaction (server-side validation)
   if ($action === "save") {
     $transactionForm = array(
       "id" => (int) getPostValue("transaction-id"),
@@ -185,7 +184,6 @@ $categories = runQuery($pdo, "
 ", array($sheet["id"]))->fetchAll();
 
 // Transactions (newest first)
-// RUBRIC FUNCTIONALITY: meets the project requirements and goals
 $transactions = runQuery($pdo, "
   SELECT t.id, t.date, t.type, c.name AS category, t.amount, t.note, u.username
   FROM transactions t

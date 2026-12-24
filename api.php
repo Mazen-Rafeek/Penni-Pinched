@@ -24,5 +24,5 @@ if ($field === "username") {
   $error = "Unknown field.";
 }
 
-// RUBRIC AJAX: serializes JSON securely
+// Serialize JSON
 echo json_encode(array("error" => $error));

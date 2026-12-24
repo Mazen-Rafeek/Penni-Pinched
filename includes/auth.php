@@ -1,6 +1,5 @@
 <?php
-// Session + helpers
-// RUBRIC PHP: server side (sessions, login, access control)
+// Session + helpers (login, access control)
 session_set_cookie_params(array("httponly" => true, "samesite" => "Lax"));
 session_start();
 

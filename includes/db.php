@@ -26,9 +26,7 @@ try {
   exit("Could not connect to the database.");
 }
 
-// Prepared statement
-// RUBRIC DATABASE: MySQL with prepared statements
-// RUBRIC FUNCTIONALITY: maintainability and scalability (one shared query function)
+// Prepared statements (shared, easy to maintain)
 function runQuery($pdo, $sql, $values) {
   $statement = $pdo->prepare($sql);
   $statement->execute($values);

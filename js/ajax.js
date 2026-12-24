@@ -1,6 +1,4 @@
-// AJAX helper
-// RUBRIC JAVASCRIPT: code modularity and reusability
-// RUBRIC AJAX: uses JSON for data interchange
+// AJAX helper (reusable, JSON)
 function sendPostRequest(url, requestBody, onResponse) {
   var request = new XMLHttpRequest();
 
@@ -9,7 +7,7 @@ function sendPostRequest(url, requestBody, onResponse) {
       var response = null;
       if (request.status === 200) {
         try {
-          // RUBRIC AJAX: parses JSON securely
+          // Parse JSON
           response = JSON.parse(request.responseText);
         } catch (parseError) {
           response = null;

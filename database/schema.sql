@@ -1,5 +1,4 @@
--- Penni Pinched database
--- RUBRIC DATABASE: simple database (tables) related to the problem
+-- Penni Pinched database (6 related tables)
 
 CREATE DATABASE penni_pinched CHARACTER SET utf8mb4;
 USE penni_pinched;

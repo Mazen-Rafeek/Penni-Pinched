@@ -1,9 +1,6 @@
-// Form validation (regex). PHP repeats every check on the server.
+// Client-side validation. PHP repeats every check on the server.
 
-// RUBRIC VALIDATION: validates user input client-side (JavaScript)
-// RUBRIC VALIDATION: using regular expressions
-// RUBRIC VALIDATION: clear, user-friendly validation messages
-// Rules: input id (or name) -> [regex, message]
+// Regular expressions: input id (or name) -> [regex, user-friendly message]
 var validationRules = {
   "username": [/^[A-Za-z0-9_]{3,20}$/, "3-20 characters: letters, numbers and _ only."],
   "email": [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Enter a valid email address."],
@@ -108,7 +105,6 @@ for (var i = 0; i < document.forms.length; i++) {
 }
 
 // Delete / leave: ask first
-// RUBRIC UX: user-friendly interface
 var inputs = document.getElementsByTagName("input");
 for (var i = 0; i < inputs.length; i++) {
   if (inputs[i].className.indexOf("confirm") !== -1) {
